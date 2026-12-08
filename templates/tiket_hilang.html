@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow border-danger">
+
+        <div class="card-header bg-danger text-white">
+            <h3>⚠ Tiket Hilang</h3>
+        </div>
+
+        <div class="card-body">
+
+            <h5>ID Tiket</h5>
+            <p>{{ id_tiket }}</p>
+
+            <hr>
+
+            <h5>Denda Kehilangan Tiket</h5>
+
+            <h2 class="text-danger">
+                Rp 50.000
+            </h2>
+
+            <a
+                href="/keluar"
+                class="btn btn-secondary"
+            >
+                Kembali
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h3>💰 Pembayaran Parkir</h3>
+        </div>
+
+        <div class="card-body">
+
+            <h5>Plat Nomor : {{ plat }}</h5>
+            <h5>Jenis Kendaraan : {{ jenis }}</h5>
+            <h5>Slot : {{ slot }}</h5>
+
+            <hr>
+
+            <p>Durasi : {{ durasi }} Jam</p>
+
+            <h3>
+                Total Bayar :
+                Rp {{ biaya }}
+            </h3>
+
+            <form action="/bayar" method="POST">
+
+                <input
+                    type="hidden"
+                    name="id_tiket"
+                    value="{{ id_tiket }}"
+                >
+
+                <input
+                    type="hidden"
+                    name="biaya"
+                    value="{{ biaya }}"
+                >
+
+                <div class="mb-3">
+
+                    <label>
+                        Metode Pembayaran
+                    </label>
+
+                    <select
+                        name="metode"
+                        class="form-control"
+                    >
+                        <option>Tunai</option>
+                        <option>QRIS</option>
+                        <option>Debit</option>
+                        <option>E-Wallet</option>
+                    </select>
+
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button
+                        type="submit"
+                        class="btn btn-success"
+                    >
+                        Bayar Sekarang
+                    </button>
+
+                    <a
+                        href="/tiket_hilang/{{ id_tiket }}"
+                        class="btn btn-danger"
+                    >
+                        Tiket Hilang
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h1 class="mb-4">🚗 Monitoring Slot Parkir</h1>
+
+    <!-- Statistik -->
+    <div class="row mb-5">
+
+        <div class="col-md-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h5>Total Slot</h5>
+                    <h1>{{ total_slot }}</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h5>🟢 Slot Kosong</h5>
+                    <h1>{{ slot_kosong }}</h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow border-0">
+                <div class="card-body text-center">
+                    <h5>🔴 Slot Terisi</h5>
+                    <h1>{{ slot_terisi }}</h1>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <!-- SLOT MOBIL -->
+    <h2 class="mb-4">🚙 Slot Mobil</h2>
+
+    <div class="row">
+
+        {% for slot in slots %}
+        {% if slot[1] == 'Mobil' %}
+
+        <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
+
+            <div class="card text-center shadow h-100
+                {% if slot[2] == 'Kosong' %}
+                    bg-success text-white
+                {% else %}
+                    bg-danger text-white
+                {% endif %}
+            ">
+
+                <div class="card-body py-5">
+
+                    <h2>🚙</h2>
+
+                    <h4 class="mt-2">
+                        {{ slot[0] }}
+                    </h4>
+
+                    <hr>
+
+                    {% if slot[2] == 'Kosong' %}
+                        <h6>🟢 Kosong</h6>
+                    {% else %}
+                        <h6>🔴 Terisi</h6>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+        {% endfor %}
+
+    </div>
+
+    <!-- SLOT MOTOR -->
+    <h2 class="mt-5 mb-4">🏍️ Slot Motor</h2>
+
+    <div class="row">
+
+        {% for slot in slots %}
+        {% if slot[1] == 'Motor' %}
+
+        <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
+
+            <div class="card text-center shadow h-100
+                {% if slot[2] == 'Kosong' %}
+                    bg-success text-white
+                {% else %}
+                    bg-danger text-white
+                {% endif %}
+            ">
+
+                <div class="card-body py-5">
+
+                    <h2>🏍️</h2>
+
+                    <h4 class="mt-2">
+                        {{ slot[0] }}
+                    </h4>
+
+                    <hr>
+
+                    {% if slot[2] == 'Kosong' %}
+                        <h6>🟢 Kosong</h6>
+                    {% else %}
+                        <h6>🔴 Terisi</h6>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

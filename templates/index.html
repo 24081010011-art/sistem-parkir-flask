@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center mb-5">
+
+    <h1 class="display-3 fw-light">
+        Sistem Parkir Otomatis
+    </h1>
+
+    <p class="lead text-muted">
+        Manajemen Parkir Berbasis Python Flask
+    </p>
+
+</div>
+
+<!-- MENU UTAMA -->
+
+<div class="row g-4 mb-5">
+
+    <div class="col-md-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-body text-center p-5">
+
+                <h1>🚘</h1>
+
+                <h3 class="mt-3">
+                    Kendaraan Masuk
+                </h3>
+
+                <a
+                    href="/masuk"
+                    class="btn btn-primary mt-3 px-4"
+                >
+                    Buka
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-body text-center p-5">
+
+                <h1>🚪</h1>
+
+                <h3 class="mt-3">
+                    Kendaraan Keluar
+                </h3>
+
+                <a
+                    href="/keluar"
+                    class="btn btn-success mt-3 px-4"
+                >
+                    Buka
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-body text-center p-5">
+
+                <h1>📊</h1>
+
+                <h3 class="mt-3">
+                    Laporan
+                </h3>
+
+                <a
+                    href="/laporan"
+                    class="btn btn-warning mt-3 px-4"
+                >
+                    Buka
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- STATISTIK -->
+
+<div class="row g-4">
+
+    <div class="col-md-3">
+
+        <div class="card shadow text-center h-100">
+
+            <div class="card-body">
+
+                <h3>Total Slot</h3>
+
+                <h1 class="display-4">
+                    {{ total_slot }}
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow text-center h-100">
+
+            <div class="card-body">
+
+                <h3 class="text-success">
+                    Kosong
+                </h3>
+
+                <h1 class="display-4">
+                    {{ slot_kosong }}
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow text-center h-100">
+
+            <div class="card-body">
+
+                <h3 class="text-danger">
+                    Terisi
+                </h3>
+
+                <h1 class="display-4">
+                    {{ slot_terisi }}
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow text-center h-100">
+
+            <div class="card-body">
+
+                <h3 class="text-warning">
+                    Pendapatan
+                </h3>
+
+                <h2 class="mt-3">
+                    Rp {{ pendapatan }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

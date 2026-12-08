@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow mx-auto" style="max-width:600px;">
+
+        <div class="card-header text-center bg-dark text-white">
+            <h3>TIKET PARKIR</h3>
+        </div>
+
+        <div class="card-body">
+
+            <p><b>No Tiket :</b> {{ tiket }}</p>
+
+            <p><b>Plat Nomor :</b> {{ plat }}</p>
+
+            <p><b>Jenis Kendaraan :</b> {{ jenis }}</p>
+
+            <p><b>Slot :</b> {{ slot }}</p>
+
+            <p><b>Waktu Masuk :</b> {{ waktu_masuk }}</p>
+
+            <hr>
+
+            <div class="alert alert-warning">
+
+                Simpan tiket ini dengan baik.<br>
+
+                Jika tiket hilang,
+                silakan hubungi petugas parkir.
+
+            </div>
+
+            <div class="alert alert-danger">
+
+                Denda kehilangan tiket:
+                Rp50.000
+
+            </div>
+
+        </div>
+
+        <div class="card-footer text-center">
+
+            <button
+                class="btn btn-primary"
+                onclick="window.print()"
+            >
+                🖨️ Cetak Tiket
+            </button>
+
+            <a
+                href="/"
+                class="btn btn-secondary"
+            >
+                Kembali
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

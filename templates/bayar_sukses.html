@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-body text-center">
+
+            <h1 class="text-success">
+                ✅ Pembayaran Berhasil
+            </h1>
+
+            <p>
+                Metode :
+                {{ metode }}
+            </p>
+
+            <a
+                href="/keluar"
+                class="btn btn-primary"
+            >
+                Kembali
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

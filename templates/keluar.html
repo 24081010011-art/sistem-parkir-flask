@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">
+    🚗 Kendaraan Sedang Parkir
+</h2>
+
+<div class="row">
+
+{% for k in kendaraan %}
+
+<div class="col-md-4 mb-4">
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <h4>{{ k[1] }}</h4>
+
+            <p>
+                Jenis :
+                {{ k[2] }}
+            </p>
+
+            <p>
+                Slot :
+                {{ k[3] }}
+            </p>
+
+            <p>
+                Masuk :
+                {{ k[4] }}
+            </p>
+
+            <a
+                href="/proses_keluar/{{ k[0] }}"
+                class="btn btn-danger"
+            >
+                Keluar
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
